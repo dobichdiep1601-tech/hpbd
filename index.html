@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KAELA 💛</title>
+
+  <!-- Cute fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1:#fff4e6;
+      --bg2:#fff9ee;
+
+      --ink:#2b2b33;
+      --muted:#6b6a74;
+
+      --peach:#ffd9c7;
+      --butter:#ffe6a7;
+      --sun:#ffd36a;
+      --orange:#ff9a6b;
+
+      --accent:#ff8a5c;
+      --accent2:#ffcf4d;
+
+      --radius:28px;
+      --shadow:0 22px 64px rgba(20, 15, 30, .12);
+
+      --hand:"Patrick Hand", cursive;
+      --body:"Quicksand", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{ margin:0; font-family:var(--body); color:var(--ink); overflow-x:hidden; }
+
+    .bg{
+      position:fixed; inset:0; z-index:-4;
+      background:
+        radial-gradient(900px 600px at 14% 12%, #ffe1d6, transparent 62%),
+        radial-gradient(900px 600px at 88% 18%, #fff0c9, transparent 62%),
+        radial-gradient(900px 600px at 18% 88%, #fff7de, transparent 62%),
+        radial-gradient(900px 600px at 88% 86%, #ffd9b9, transparent 62%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    /* paper texture overlay */
+    .paper{
+      position:fixed; inset:0; z-index:-3; pointer-events:none;
+      background: radial-gradient(rgba(0,0,0,.035) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity:.20;
+      mix-blend-mode:multiply;
+    }
+
+    /* stickers */
+    .stickers{ position:fixed; inset:0; z-index:-2; pointer-events:none; }
+    .cloud{
+      position:absolute;
+      width:160px; height:90px;
+      background: rgba(255,255,255,.86);
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.05);
+      animation: float 7s ease-in-out infinite;
+    }
+    .cloud::before,.cloud::after{
+      content:"";
+      position:absolute;
+      background: rgba(255,255,255,.9);
+      border:1px solid rgba(0,0,0,.05);
+      border-radius:999px;
+    }
+    .cloud::before{ width:70px; height:70px; left:18px; top:-22px; }
+    .cloud::after { width:88px; height:88px; right:22px; top:-34px; }
+    .c1{ left:4vw; top:12vh; transform: rotate(-6deg); }
+    .c2{ right:5vw; top:22vh; transform: rotate(7deg); animation-duration:8.2s; }
+
+    .star{
+      position:absolute;
+      width:14px; height:14px;
+      background: rgba(255,255,255,.85);
+      border-radius:4px;
+      transform: rotate(45deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .s1{ left:18vw; top:8vh; }
+    .s2{ right:14vw; top:12vh; animation-delay:.7s; }
+    .s3{ left:68vw; top:82vh; animation-delay:1.2s; }
+
+    @keyframes float{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-10px);} }
+    @keyframes twinkle{ 0%,100%{opacity:.55; transform:rotate(45deg) scale(.95);} 50%{opacity:1; transform:rotate(45deg) scale(1.1);} }
+
+    .wrap{ width:min(980px, 92vw); margin:28px auto 44px; }
+    .topbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .brand{ display:flex; align-items:center; gap:10px; }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 12px 28px rgba(255,138,92,.25);
+    }
+    .brandText{ font-family:var(--hand); letter-spacing:1px; font-size:22px; }
+    .pill{
+      display:inline-flex; padding:8px 12px; border-radius:999px;
+      background: rgba(255,255,255,.82);
+      border:1px solid rgba(0,0,0,.08);
+      color:var(--muted); font-size:14px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+      overflow:hidden;
+    }
+    .stage{ min-height: 560px; padding: clamp(18px, 3vw, 36px); }
+
+    /* smooth page transition */
+    .page{ animation: fadeIn .35s ease both; }
+    @keyframes fadeIn{ from{opacity:0; transform:translateY(10px) scale(.99);} to{opacity:1; transform:none;} }
+
+    .grid{ display:grid; grid-template-columns: 1.05fr .95fr; gap:18px; align-items:center; }
+    @media (max-width:860px){ .grid{ grid-template-columns:1fr; } }
+
+    .h1,.h2{ font-family:var(--hand); letter-spacing:1px; margin:0 0 10px; color:#3a3a44; }
+    .h1{ font-size: clamp(36px, 4.4vw, 52px); }
+    .h2{ font-size: clamp(28px, 3.2vw, 40px); }
+    .p{ margin:0 0 12px; font-size:17px; line-height:1.75; color:#3f3f4a; }
+    .small{ color:var(--muted); font-size:14px; }
+
+    .hr{ height:1px; background:linear-gradient(90deg,transparent,rgba(0,0,0,.14),transparent); margin:18px 0; }
+
+    .illu{
+      width:min(280px,70vw);
+      aspect-ratio:1/1;
+      border-radius:24px;
+      background: rgba(255,255,255,.75);
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow:0 16px 40px rgba(0,0,0,.10);
+      overflow:hidden;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .illu img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .imgFallback{
+      padding:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .choice{
+      width:100%;
+      text-align:left;
+      padding:14px 16px;
+      border-radius:18px;
+      border:1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.94);
+      cursor:pointer;
+      font-family: var(--hand);
+      font-size:20px;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .choice:hover{ background:#fff5e9; transform:translateY(-1px); }
+    .choice.correct{ background:#fff1d0; border-color: rgba(0,0,0,.14); }
+
+    .btn{
+      border:0; border-radius:18px;
+      padding:12px 16px;
+      cursor:pointer;
+      font-family: var(--hand);
+      font-size:20px;
+      color:#4a2f10;
+      background: linear-gradient(135deg, #ffe6a7, #ffd36a);
+      box-shadow:0 14px 34px rgba(255,197,83,.25);
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+    }
+    .btn:hover{ transform:translateY(-1px); filter:saturate(1.05); }
+    .btn:active{ transform:translateY(0); }
+    .btn.secondary{
+      background: rgba(255,255,255,.92);
+      color: var(--ink);
+      border: 1px solid rgba(0,0,0,.10);
+      box-shadow:none;
+    }
+    .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+
+    .msg{ margin-top:10px; color:#e4666d; font-size:15px; min-height:20px; }
+
+    .footer{ display:flex; justify-content:center; color:var(--muted); font-size:14px; margin-top:14px; }
+
+    .shake{ animation: shake .22s ease; }
+    @keyframes shake{
+      0%{ transform: translateX(0); }
+      25%{ transform: translateX(-6px); }
+      50%{ transform: translateX(6px); }
+      75%{ transform: translateX(-4px); }
+      100%{ transform: translateX(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg"></div>
+  <div class="paper"></div>
+  <div class="stickers" aria-hidden="true">
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="star s1"></span>
+    <span class="star s2"></span>
+    <span class="star s3"></span>
+  </div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brandText">KAELA</span>
+      </div>
+      <span class="pill" id="pill">Intro</span>
+    </header>
+
+    <section class="card">
+      <div id="stage" class="stage"></div>
+    </section>
+
+    <footer class="footer">made with ♡</footer>
+  </main>
+
+  <script>
+    // ====== CONFIG (images in ROOT, same level as index.html) ======
+    const IMG = {
+      intro: "intro_kaela.png",
+      q1: "q1_cat.png",
+      q2: "q2_unicorn.png",
+      q3: "q3_girl.png",
+      w1: "w1_party.png",
+      w2: "w2_unicorn_read.png",
+      w3: "photo_left.png" // wish 3 image
+    };
+
+    const SLIDES = [
+      {
+        type: "intro",
+        pill: "Intro",
+        title: "KAELA",
+        subtitle: "This is my gift for u.\nFirst of all u need to answer all my questions ^^",
+        image: IMG.intro,
+        primary: "Start"
+      },
+      {
+        type: "quiz",
+        pill: "Quiz 1/3",
+        question: "WHEN WE FIRST\nTALKED TO\nEACH OTHER?",
+        image: IMG.q1,
+        options: ["2021", "2022", "2023", "329 BC"],
+        correctIndex: 0
+      },
+      {
+        type: "quiz",
+        pill: "Quiz 2/3",
+        question: "WHICH COLOR\nI REMEMBER\nWHEN THINK OF YOU?",
+        image: IMG.q2,
+        options: ["BLUE", "ORANGE", "GAY COLOR", "YELLOW"],
+        correctIndex: 1
+      },
+      {
+        type: "quiz",
+        pill: "Quiz 3/3",
+        question: "HOW DO\nYOU SEE ME?",
+        image: IMG.q3,
+        options: ["GRANNY", "NERDY", "PRETTY", "ALIEN"],
+        correctIndex: 2
+      },
+      {
+        type: "wish",
+        pill: "Wish 1/3",
+        title: "I BELIEVE IN MIRACLE",
+        image: IMG.w1,
+        body:
+`I think it is miracle that I have met u in my life. I remember that u came to me when I was a high school student and yah know u brought many many colorful colors to my teenage years. Ur voice is so warm and ur enthusiastic energy always make me feel positive and energetic. And I want u to keep that energy when u experience ur 21. Cuz I believe that u are a mini sun to ur surroundings (cringee but yah... :>)`,
+        primary: "Next"
+      },
+      {
+        type: "wish",
+        pill: "Wish 2/3",
+        title: "I BELIEVE WE ARE STILL GOOD FRIENDS\nTHOUGH WE HAVE DIFFERENT PATHS",
+        image: IMG.w2,
+        body:
+`Actually, lately I feel not really close to u cuz I have many new relationships and I believe u feel the same too. I know I can not spend my time for u as much as I did, but I believe that being good friends is not just about being together 24/7. We give each other free space to go on our own paths. But!!! Remember to update for me maybe once per two weeks or more often. I am always here to listen to ur yapping (whatever it is)`,
+        primary: "Next"
+      },
+      {
+        type: "wish",
+        pill: "Wish 3/3",
+        title: "I BELIEVE U DESERVE\nTHE BEST!!!",
+        image: IMG.w3,
+        body:
+`Happy 21st birthday. This new chapter will bring u new challenges, new opportunities, and many moments that will shape who u are becoming. U will keep growing, learning and discovering more about yourself along the way and that’s a beautiful thing. I just want u to remember one thing u are always worthy of the very best in life. I hope this year is kind to u and brings u closer to everything u’re hoping for~ hehe.`,
+        primary: "Finish"
+      }
+    ];
+
+    // ====== APP ======
+    const stage = document.getElementById("stage");
+    const pill  = document.getElementById("pill");
+    let index = 0;
+
+    function esc(s){
+      return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+    }
+    function nl2br(s){ return esc(s).replaceAll("\n","<br>"); }
+    function paragraphs(s){
+      return esc(s).split("\n\n").map(p => `<p class="p">${p.replaceAll("\n","<br>")}</p>`).join("");
+    }
+
+    function imgBlock(src, alt){
+      // fallback to avoid blank if image missing
+      return `
+        <div class="illu">
+          <img src="${esc(src)}" alt="${esc(alt)}"
+               onerror="this.remove(); this.parentElement.innerHTML='<div class=\\'imgFallback\\'>Image not found:<br><b>${esc(src)}</b><br>(Check filename + upload location)</div>';">
+        </div>
+      `;
+    }
+
+    function render(){
+      const s = SLIDES[index];
+      pill.textContent = s.pill || "";
+
+      if(s.type === "intro") return renderIntro(s);
+      if(s.type === "quiz")  return renderQuiz(s);
+      return renderWish(s);
+    }
+
+    function goNext(){
+      if(index < SLIDES.length - 1){
+        index++;
+        render();
+      } else {
+        renderDone();
+      }
+    }
+    function goBack(){
+      index = Math.max(0, index - 1);
+      render();
+    }
+
+    function renderIntro(s){
+      stage.innerHTML = `
+        <div class="page">
+          <div class="grid">
+            <div>
+              <h1 class="h1">${esc(s.title)}</h1>
+              <p class="p">${nl2br(s.subtitle)}</p>
+              <div class="hr"></div>
+              <button class="btn" id="primaryBtn">${esc(s.primary)}</button>
+              <p class="small" style="margin-top:10px;">(Answer correctly to unlock the next pages ✨)</p>
+            </div>
+            ${imgBlock(s.image, "intro")}
+          </div>
+        </div>
+      `;
+      document.getElementById("primaryBtn").addEventListener("click", goNext);
+    }
+
+    function renderQuiz(s){
+      stage.innerHTML = `
+        <div class="page" id="quizPage">
+          <div class="grid">
+            ${imgBlock(s.image, "quiz")}
+            <div>
+              <h2 class="h2">${nl2br(s.question)}</h2>
+              <p class="small">Choose the correct answer to unlock “Next”.</p>
+              <div class="hr"></div>
+
+              <div id="choices" style="display:flex; flex-direction:column; gap:10px;"></div>
+              <div id="msg" class="msg"></div>
+
+              <div class="hr"></div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn secondary" id="backBtn">Back</button>
+                <button class="btn" id="nextBtn" disabled>Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const page = document.getElementById("quizPage");
+      const choicesEl = document.getElementById("choices");
+      const msgEl = document.getElementById("msg");
+      const nextBtn = document.getElementById("nextBtn");
+
+      let unlocked = false;
+
+      s.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if(i === s.correctIndex){
+            unlocked = true;
+            msgEl.textContent = "Correct ✅";
+            nextBtn.disabled = false;
+
+            [...choicesEl.children].forEach(c => c.classList.remove("correct"));
+            btn.classList.add("correct");
+          } else {
+            unlocked = false;
+            msgEl.textContent = "Nope... try again 🤭";
+            nextBtn.disabled = true;
+
+            [...choicesEl.children].forEach(c => c.classList.remove("correct"));
+            page.classList.remove("shake"); void page.offsetWidth; page.classList.add("shake");
+          }
+        });
+        choicesEl.appendChild(btn);
+      });
+
+      document.getElementById("backBtn").addEventListener("click", goBack);
+      nextBtn.addEventListener("click", () => { if(unlocked) goNext(); });
+    }
+
+    function renderWish(s){
+      stage.innerHTML = `
+        <div class="page">
+          <div class="grid">
+            ${imgBlock(s.image, "wish")}
+            <div>
+              <h2 class="h2">${nl2br(s.title)}</h2>
+              <div class="hr"></div>
+              ${paragraphs(s.body)}
+              <div class="hr"></div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn secondary" id="backBtn">Back</button>
+                <button class="btn" id="primaryBtn">${esc(s.primary)}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("backBtn").addEventListener("click", goBack);
+      document.getElementById("primaryBtn").addEventListener("click", () => {
+        if(index === SLIDES.length - 1) renderDone();
+        else goNext();
+      });
+    }
+
+    function renderDone(){
+      pill.textContent = "Done";
+      stage.innerHTML = `
+        <div class="page">
+          <h1 class="h1">🤍</h1>
+          <p class="p">That’s all. Thank u for being here.</p>
+          <div class="hr"></div>
+          <button class="btn" id="restartBtn">Restart</button>
+        </div>
+      `;
+      document.getElementById("restartBtn").addEventListener("click", () => { index = 0; render(); });
+    }
+
+    render();
+  </script>
+</body>
+</html>
